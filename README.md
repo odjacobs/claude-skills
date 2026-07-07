@@ -12,11 +12,23 @@ Frontier-model judgment, distilled into artifacts lower-tier models can actually
 
 ## Install
 
+From GitHub, in any Claude Code session:
+
 ```
-git clone <this-repo> knowledge-distill
-/plugin marketplace add /path/to/knowledge-distill
+/plugin marketplace add odjacobs/claude-skills
 /plugin install knowledge-distill@knowledge-distill
 ```
+
+Or from a local clone:
+
+```
+git clone git@github.com:odjacobs/claude-skills.git
+/plugin marketplace add /path/to/claude-skills
+/plugin install knowledge-distill@knowledge-distill
+```
+
+Private-repo note: manual installs use your existing git credentials; background
+auto-updates need `GITHUB_TOKEN` (or `GH_TOKEN`) set in your environment.
 
 ## Skills
 
