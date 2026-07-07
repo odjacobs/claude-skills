@@ -24,6 +24,13 @@ break bisects, and bury the requested change in noise.
 - Renaming things for clarity → only if asked.
 - Adding dependencies, config, or abstractions "while here" → no.
 
+## STOP conditions
+
+- The ask itself is ambiguous about scope → ask before starting, not after.
+- A bug outside scope blocks the task → stop, report it, ask whether to fix.
+- The fix genuinely requires touching files outside your list → stop, list
+  them, get approval before editing.
+
 ## Output at task end
 
 ```

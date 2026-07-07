@@ -35,6 +35,15 @@ from "the edit looked right".
 5. Command can't be run (missing env, needs user credentials)? Then say:
    "Unverified — could not run X because Y." Never claim it works.
 
+## STOP conditions
+
+- The verifying command cannot be run (missing env, credentials, external
+  service) → report "Unverified — could not run X because Y" and stop.
+- The verifying command fails → the claim is false. Report the failure
+  output verbatim; never soften it to "mostly working".
+- You cannot name a command that would prove the claim → the work is not
+  checkable; say so and ask what evidence would count.
+
 ## Failure modes
 
 | Anti-pattern | Reality |
