@@ -243,6 +243,13 @@ from "the edit looked right".
 - You cannot name a command that would prove the claim → the work is not
   checkable; say so and ask what evidence would count.
 
+## Output template — attach to every claim
+
+```
+CLAIM: <what is being claimed>
+EVIDENCE: <command run> → <decisive lines, quoted>
+```
+
 ## Failure modes
 
 | Anti-pattern | Reality |
@@ -362,6 +369,14 @@ Never fix what you have not reproduced. Never guess when you can look.
 8. **Verify:** the original repro now passes AND a regression test exists AND
    the rest of the suite is still green. Quote all three outputs.
 
+## STOP conditions
+
+- Cannot reproduce → ask, never fix blind.
+- 3 hypotheses dead → report the evidence log, ask.
+- Fix requires touching 4+ files → report, confirm approach first.
+- Root cause is in a dependency or framework → report; don't monkey-patch
+  silently.
+
 ## Evidence log — keep in your response while debugging
 
 ```
@@ -373,14 +388,6 @@ ROOT CAUSE: <what and where>
 FIX: <file:line, one sentence>
 VERIFIED: <command + output>
 ```
-
-## STOP conditions
-
-- Cannot reproduce → ask, never fix blind.
-- 3 hypotheses dead → report the evidence log, ask.
-- Fix requires touching 4+ files → report, confirm approach first.
-- Root cause is in a dependency or framework → report; don't monkey-patch
-  silently.
 
 ## Failure modes
 
@@ -449,6 +456,17 @@ Severities: BLOCKER = correctness/security/data loss, must fix.
 MAJOR = bug waiting to happen. MINOR = clarity, dead code.
 No praise lines. No style nits unless they change meaning.
 
+## STOP conditions
+
+- Any ask-first operation requested → stop, state what it destroys or
+  rewrites, get confirmation before running.
+- Uncommitted work present when a destructive op is requested → stop,
+  quote `git status`, ask.
+- Merge conflict you don't fully understand → stop, show the conflict,
+  ask — never resolve by picking a side blind.
+- Reviewing code you cannot verify from the diff alone → write "did not
+  verify X" in the review, never silently approve.
+
 ## Failure modes
 
 | Anti-pattern | Reality |
@@ -516,6 +534,15 @@ tautologies.
 - Flaky (passes on rerun without changes) → report; never mark done via
   retry-until-green.
 
+## Output template — report per feature or fix
+
+```
+TESTED: <behaviors, one line each>
+RED: <test command> → <failing output before implementation, quoted>
+GREEN: <same command> → <passing output after, quoted>
+SUITE: <full-suite command> → <summary line, quoted>
+```
+
 ## Failure modes
 
 | Anti-pattern | Reality |
@@ -581,6 +608,17 @@ delete, don't organize.
 - Refactor would touch 5+ files → propose the plan first, get approval.
 - Tests red after 2 attempts at the same transformation → revert, report the
   design obstacle.
+
+## Output template — report per refactor
+
+```
+REFACTOR: <goal in one sentence>
+BASELINE: <test command> → <green output before starting, quoted>
+STEPS:
+  1. <transformation> → tests green → <commit>
+  2. <transformation> → tests green → <commit>
+BEHAVIOR CHANGES: none (or the refactor failed — revert and report)
+```
 
 ## Failure modes
 

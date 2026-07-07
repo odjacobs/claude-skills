@@ -52,6 +52,15 @@ tautologies.
 - Flaky (passes on rerun without changes) → report; never mark done via
   retry-until-green.
 
+## Output template — report per feature or fix
+
+```
+TESTED: <behaviors, one line each>
+RED: <test command> → <failing output before implementation, quoted>
+GREEN: <same command> → <passing output after, quoted>
+SUITE: <full-suite command> → <summary line, quoted>
+```
+
 ## Failure modes
 
 | Anti-pattern | Reality |

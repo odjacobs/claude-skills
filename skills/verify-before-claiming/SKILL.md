@@ -44,6 +44,13 @@ from "the edit looked right".
 - You cannot name a command that would prove the claim → the work is not
   checkable; say so and ask what evidence would count.
 
+## Output template — attach to every claim
+
+```
+CLAIM: <what is being claimed>
+EVIDENCE: <command run> → <decisive lines, quoted>
+```
+
 ## Failure modes
 
 | Anti-pattern | Reality |

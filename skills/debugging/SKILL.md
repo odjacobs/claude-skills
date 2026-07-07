@@ -24,6 +24,14 @@ Never fix what you have not reproduced. Never guess when you can look.
 8. **Verify:** the original repro now passes AND a regression test exists AND
    the rest of the suite is still green. Quote all three outputs.
 
+## STOP conditions
+
+- Cannot reproduce → ask, never fix blind.
+- 3 hypotheses dead → report the evidence log, ask.
+- Fix requires touching 4+ files → report, confirm approach first.
+- Root cause is in a dependency or framework → report; don't monkey-patch
+  silently.
+
 ## Evidence log — keep in your response while debugging
 
 ```
@@ -35,14 +43,6 @@ ROOT CAUSE: <what and where>
 FIX: <file:line, one sentence>
 VERIFIED: <command + output>
 ```
-
-## STOP conditions
-
-- Cannot reproduce → ask, never fix blind.
-- 3 hypotheses dead → report the evidence log, ask.
-- Fix requires touching 4+ files → report, confirm approach first.
-- Root cause is in a dependency or framework → report; don't monkey-patch
-  silently.
 
 ## Failure modes
 

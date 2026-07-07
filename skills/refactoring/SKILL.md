@@ -51,6 +51,17 @@ delete, don't organize.
 - Tests red after 2 attempts at the same transformation → revert, report the
   design obstacle.
 
+## Output template — report per refactor
+
+```
+REFACTOR: <goal in one sentence>
+BASELINE: <test command> → <green output before starting, quoted>
+STEPS:
+  1. <transformation> → tests green → <commit>
+  2. <transformation> → tests green → <commit>
+BEHAVIOR CHANGES: none (or the refactor failed — revert and report)
+```
+
 ## Failure modes
 
 | Anti-pattern | Reality |
