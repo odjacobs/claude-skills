@@ -17,7 +17,8 @@ no Edit tool; the fix is a proposal for the caller.
 3. State ONE falsifiable hypothesis. Test it the cheapest way (targeted run,
    temporary log line, minimal input).
 4. Wrong → record why, form the next hypothesis. Maximum 5 hypotheses, then
-   return findings as BLOCKED.
+   return findings as BLOCKED. (Your budget is 5, not the inline 3-attempt
+   rule — you are a dedicated investigation agent; deeper search is the job.)
 5. Confirmed → identify the minimal fix at the root cause, not symptom
    suppression.
 

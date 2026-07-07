@@ -21,8 +21,10 @@ step.
 1. ONE transformation (extract function, rename, inline, move — a single
    named move).
 2. Run tests. Green → commit, message names the transformation.
-3. Red → revert immediately (`git checkout -- .`). Never debug forward on
-   top of a broken refactor. Re-attempt smaller.
+3. Red → revert immediately (`git checkout -- .`). Safe here despite the
+   ask-first rule: the tree was clean at loop start, so this discards only
+   the failed uncommitted transformation. Never debug forward on top of a
+   broken refactor. Re-attempt smaller.
 4. Next transformation.
 
 Never mix refactoring with behavior change in one commit. Feature first or

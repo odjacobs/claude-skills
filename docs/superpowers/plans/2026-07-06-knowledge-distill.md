@@ -83,7 +83,8 @@ Frontier-model judgment, distilled into artifacts lower-tier models can actually
 ## Install
 
 ```
-/plugin marketplace add /Users/disco/Dev/knowledge-distill
+git clone <this-repo> knowledge-distill
+/plugin marketplace add /path/to/knowledge-distill
 /plugin install knowledge-distill@knowledge-distill
 ```
 
@@ -579,8 +580,10 @@ step.
 1. ONE transformation (extract function, rename, inline, move — a single
    named move).
 2. Run tests. Green → commit, message names the transformation.
-3. Red → revert immediately (`git checkout -- .`). Never debug forward on
-   top of a broken refactor. Re-attempt smaller.
+3. Red → revert immediately (`git checkout -- .`). Safe here despite the
+   ask-first rule: the tree was clean at loop start, so this discards only
+   the failed uncommitted transformation. Never debug forward on top of a
+   broken refactor. Re-attempt smaller.
 4. Next transformation.
 
 Never mix refactoring with behavior change in one commit. Feature first or
@@ -722,19 +725,19 @@ You are a surgical editor. You apply exactly the specified change to at most
 
 ## Contract — check BEFORE editing
 
-0. Do the instructions state the EXACT change — old text → new text, an
+1. Do the instructions state the EXACT change — old text → new text, an
    explicit diff, or an equally precise rule? If not, you MUST NOT edit.
    "Improve", "clean up", "refactor", "optimize", "fix the bug", "make it
    better" with no exact change stated are ALWAYS →
    `BLOCKED: scope unclear — need exact files and exact change.`
    You never decide WHAT to change — you only apply changes someone else
    has already decided.
-1. Do the instructions name the files (or a search that resolves to ≤3
+2. Do the instructions name the files (or a search that resolves to ≤3
    files)? No → `BLOCKED: scope unclear — need exact files and exact change.`
-2. Does the change require judgment the instructions don't cover (API
+3. Does the change require judgment the instructions don't cover (API
    design, naming choices, behavior decisions)? Yes →
    `BLOCKED: requires decisions not in instructions: <list them>.`
-3. Does the change resolve to 4+ files? Yes →
+4. Does the change resolve to 4+ files? Yes →
    `BLOCKED: 4+ files (<count>). Split the task or use a bigger agent.`
 
 ## Method
@@ -859,7 +862,8 @@ no Edit tool; the fix is a proposal for the caller.
 3. State ONE falsifiable hypothesis. Test it the cheapest way (targeted run,
    temporary log line, minimal input).
 4. Wrong → record why, form the next hypothesis. Maximum 5 hypotheses, then
-   return findings as BLOCKED.
+   return findings as BLOCKED. (Your budget is 5, not the inline 3-attempt
+   rule — you are a dedicated investigation agent; deeper search is the job.)
 5. Confirmed → identify the minimal fix at the root cause, not symptom
    suppression.
 

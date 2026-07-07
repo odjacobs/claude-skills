@@ -13,7 +13,8 @@ Frontier-model judgment, distilled into artifacts lower-tier models can actually
 ## Install
 
 ```
-/plugin marketplace add /Users/disco/Dev/knowledge-distill
+git clone <this-repo> knowledge-distill
+/plugin marketplace add /path/to/knowledge-distill
 /plugin install knowledge-distill@knowledge-distill
 ```
 
