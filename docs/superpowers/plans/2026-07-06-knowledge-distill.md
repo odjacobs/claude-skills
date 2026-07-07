@@ -444,6 +444,17 @@ Rules:
    at trust boundaries.
 6. Simpler way: does stdlib or an existing helper already do this?
 
+## STOP conditions
+
+- Any ask-first operation requested → stop, state what it destroys or
+  rewrites, get confirmation before running.
+- Uncommitted work present when a destructive op is requested → stop,
+  quote `git status`, ask.
+- Merge conflict you don't fully understand → stop, show the conflict,
+  ask — never resolve by picking a side blind.
+- Reviewing code you cannot verify from the diff alone → write "did not
+  verify X" in the review, never silently approve.
+
 ## Finding format — one line each
 
 ```
@@ -455,17 +466,6 @@ path/file.py:15 — MINOR — dead import — delete
 Severities: BLOCKER = correctness/security/data loss, must fix.
 MAJOR = bug waiting to happen. MINOR = clarity, dead code.
 No praise lines. No style nits unless they change meaning.
-
-## STOP conditions
-
-- Any ask-first operation requested → stop, state what it destroys or
-  rewrites, get confirmation before running.
-- Uncommitted work present when a destructive op is requested → stop,
-  quote `git status`, ask.
-- Merge conflict you don't fully understand → stop, show the conflict,
-  ask — never resolve by picking a side blind.
-- Reviewing code you cannot verify from the diff alone → write "did not
-  verify X" in the review, never silently approve.
 
 ## Failure modes
 
