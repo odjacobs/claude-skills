@@ -27,9 +27,6 @@ git clone git@github.com:odjacobs/claude-skills.git
 /plugin install knowledge-distill@knowledge-distill
 ```
 
-Private-repo note: manual installs use your existing git credentials; background
-auto-updates need `GITHUB_TOKEN` (or `GH_TOKEN`) set in your environment.
-
 ## Skills
 
 | Skill | Distilled judgment |
