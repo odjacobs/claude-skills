@@ -1,0 +1,9 @@
+{
+  "name": "knowledge-distill",
+  "version": "0.1.0",
+  "description": "Frontier-model judgment distilled into checklist skills and model-tiered agents for lower-tier models",
+  "author": {
+    "name": "disco",
+    "email": "claude@disc0.net"
+  }
+}

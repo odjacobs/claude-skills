@@ -1,0 +1,13 @@
+{
+  "name": "knowledge-distill",
+  "owner": {
+    "name": "disco"
+  },
+  "plugins": [
+    {
+      "name": "knowledge-distill",
+      "source": "./",
+      "description": "Frontier-model judgment distilled into checklist skills and model-tiered agents for lower-tier models"
+    }
+  ]
+}
