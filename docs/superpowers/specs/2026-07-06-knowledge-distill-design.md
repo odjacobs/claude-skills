@@ -39,7 +39,11 @@ knowledge-distill/
 ├── agents/
 │   ├── scout.md               # model: haiku — read-only code search
 │   ├── mechanic.md            # model: haiku — bounded 1-3 file edits
-│   └── checklist-reviewer.md  # model: haiku — severity-tagged findings
+│   ├── checklist-reviewer.md  # model: haiku — severity-tagged findings
+│   ├── debugger.md            # model: sonnet — systematic root-cause hunt
+│   ├── implementer.md         # model: sonnet — executes one written plan step
+│   ├── planner.md             # model: opus — implementation plans, decomposition
+│   └── verifier.md            # model: opus — adversarial check of claimed-done work
 └── README.md
 ```
 
@@ -79,11 +83,19 @@ Every skill uses the same skeleton and stays under ~150 lines:
 Playbooks are embedded in the agent prompt — no skill-loading hop, because
 subagents may not reliably invoke skills.
 
+Agents span three model tiers, matched to how much judgment the task needs.
+The tier ladder: mechanical and bounded → haiku; needs hypothesis-forming but
+inside a defined workflow → sonnet; open-ended judgment or decomposition → opus.
+
 | Agent | Model | Tools | Contract |
 |---|---|---|---|
 | scout | haiku | Read, Grep, Glob, Bash (read-only usage) | Returns `file:line` table. Hard-refuses to propose fixes or edit. |
 | mechanic | haiku | Read, Edit, Write, Grep, Glob | Accepts bounded 1–3 file edits with explicit instructions. Refuses vague or 4+ file scope with `BLOCKED: <reason>`. Returns diff summary. |
 | checklist-reviewer | haiku | Read, Grep, Bash | Runs the review checklist. Output: one line per finding, `path:line — SEVERITY — problem — fix`. No praise, no scope creep. |
+| debugger | sonnet | Read, Grep, Glob, Bash | Systematic root-cause hunt: reproduce, one hypothesis at a time, evidence log. Returns diagnosis + minimal fix proposal; does not apply fixes unless asked. |
+| implementer | sonnet | Read, Edit, Write, Grep, Glob, Bash | Executes exactly one step of a written plan, tests green before returning. Refuses steps with no verification criterion (`BLOCKED`). |
+| planner | opus | Read, Grep, Glob, Bash (read-only usage) | Produces step-by-step implementation plans with per-step verification criteria, sized so each step fits implementer's contract. |
+| verifier | opus | Read, Grep, Glob, Bash | Adversarially checks claimed-done work: re-runs verification, hunts for gaps between claim and evidence. Verdict: CONFIRMED / REFUTED with proof. |
 
 Common agent rules: minimal tool list, hard refusal rules in prompt, exact output
 format, structured failure (`BLOCKED: <reason>`) instead of improvisation.
